@@ -1,21 +1,28 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import { ALL_SEO_ROUTES, withBase, type RouteMeta } from '../routes.ts';
 
 type ModalKind = 'pack' | 'about' | 'privacy' | 'terms' | 'contact' | null;
 
-export function ContentAndTrust() {
+interface ContentAndTrustProps {
+  route: RouteMeta;
+  baseUrl: string;
+  onSelectRoute: (route: RouteMeta) => void;
+}
+
+export function ContentAndTrust({ route, baseUrl, onSelectRoute }: ContentAndTrustProps) {
   const [modal, setModal] = useState<ModalKind>(null);
 
   return (
     <>
-      <section className="seo-section" aria-label="Formulas, Indian Rules & FAQs">
+      <section className="seo-section" aria-label={`${route.shortLabel} Formulas, Worked Example and FAQs`}>
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
           <div>
-            <h3 className="serif" style={{ margin: 0, fontSize: '1.35rem' }}>
-              Indian Commerce &amp; CA Formula Reference Guide
-            </h3>
+            <h2 className="serif" style={{ margin: 0, fontSize: '1.35rem' }}>
+              {route.shortLabel} — Formulas &amp; Exam Working Rules
+            </h2>
             <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: '#525B68' }}>
-              Aligned with WBCHSE / CBSE Class 11–12 Accountancy, Costing &amp; ICAI CA Foundation syllabi.
+              Aligned with WBCHSE, CBSE Class 11–12 Accountancy, Costing &amp; ICAI CA Foundation syllabi.
             </p>
           </div>
           <button type="button" className="pack-pill" onClick={() => setModal('pack')}>
@@ -23,36 +30,61 @@ export function ContentAndTrust() {
           </button>
         </div>
 
-        <div className="seo-grid">
-          <div className="seo-block">
-            <h4>1. Citizen CT-512 CA Foundation TVM Shortcuts</h4>
-            <p>
-              Because ICAI does not permit scientific calculators in Quantitative Aptitude exams, students use the
-              <strong> Grand Total (GT)</strong> and constant repeat <strong>(=)</strong> keys on a 12-digit business calculator.
-              To compute the Present Value of an Ordinary Annuity factor at 10% for 3 years, enter
-              <span className="mono"> 1 ÷ 1.1 = = = GT</span> to get <span className="mono">2.48685</span> instantly.
-            </p>
-          </div>
+        <div className="seo-grid three-cols">
+          {route.formulaCards.map((card) => (
+            <article key={card.heading} className="seo-block">
+              <h3>{card.heading}</h3>
+              <div className="formula-chip mono">{card.formula}</div>
+              <p>{card.explanation}</p>
+            </article>
+          ))}
+        </div>
 
-          <div className="seo-block">
-            <h4>2. Companies Act SLM vs. Income Tax WDV (180-Day Rule)</h4>
-            <p>
-              Under Companies Act 2013 Schedule II, depreciation commonly uses Useful Life (e.g., Computers 3 yrs, Cars 8 yrs, Furniture 10 yrs) with a 5% residual value. Under the Income Tax Act 1961, WDV blocks apply (Computers 40%, Plant/Cars 15%, Furniture 10%), and assets put to use for <strong>less than 180 days</strong> in Year 1 receive <strong>50% of the normal rate</strong>.
-            </p>
-          </div>
+        <div className="worked-box">
+          <h3 className="serif" style={{ margin: '0 0 8px', fontSize: '1.08rem' }}>
+            {route.workedExample.title}
+          </h3>
+          <ol className="worked-steps">
+            {route.workedExample.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <p className="worked-conclusion">{route.workedExample.conclusion}</p>
+        </div>
 
-          <div className="seo-block">
-            <h4>3. Break-Even Point (CVP) &amp; Balance Sheet Ratios</h4>
-            <p>
-              Break-Even Units equal <span className="mono">Fixed Cost ÷ (Selling Price − Variable Cost)</span>, while P/V Ratio equals <span className="mono">(Contribution ÷ Sales) × 100</span>. Liquidity benchmarks help students quickly verify Current Ratio (<span className="mono">~2:1</span>) and Quick Ratio (<span className="mono">~1:1</span>) without skipping working notes.
-            </p>
+        <div style={{ marginTop: 20 }}>
+          <h3 className="serif" style={{ margin: '0 0 10px', fontSize: '1.12rem' }}>
+            Frequently Asked Exam Questions ({route.shortLabel})
+          </h3>
+          <div className="faq-grid">
+            {route.faqs.map((item) => (
+              <details key={item.q} className="faq-item" open>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
           </div>
+        </div>
 
-          <div className="seo-block">
-            <h4>4. Traditional Golden Rules vs. Modern Approach + GST</h4>
-            <p>
-              Intra-state purchases and sales split GST equally into <strong>CGST + SGST</strong>, whereas inter-state supplies use <strong>IGST</strong>. Every generated entry shows both the Personal/Real/Nominal logic and Modern Asset/Liability/Capital/Expense/Revenue rule.
-            </p>
+        <div className="topic-hub">
+          <h3 className="serif" style={{ margin: '0 0 8px', fontSize: '1.02rem' }}>
+            All Free LekhaLab Calculators &amp; Commerce Guides
+          </h3>
+          <div className="hub-links">
+            {ALL_SEO_ROUTES.map((item) => (
+              <a
+                key={item.path}
+                href={withBase(item.path, baseUrl)}
+                className={`hub-link ${item.path === route.path ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectRoute(item);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                {item.shortLabel}
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -96,7 +128,7 @@ export function ContentAndTrust() {
                   <li>Class 11–12 Journal Entry + GST Cheat Sheet</li>
                 </ul>
                 <p style={{ background: '#FEF3C7', padding: 10, borderRadius: 10, color: '#92400E', fontWeight: 600 }}>
-                  Placeholder checkout slot: Link your parent/guardian-verified UPI ID or Razorpay payment link here when ready to publish live.
+                  Optional pack slot: connect your parent/guardian-verified UPI ID or Razorpay link when ready to accept orders.
                 </p>
               </div>
             )}
@@ -121,7 +153,7 @@ export function ContentAndTrust() {
 
             {modal === 'contact' && (
               <p style={{ fontSize: '0.88rem', color: '#334155', lineHeight: 1.6 }}>
-                Have a syllabus formula request or bug report? Add your support email address or WhatsApp community link here before deploying to Cloudflare Pages / Vercel.
+                Have a syllabus formula request or bug report? Open an issue on our GitHub repository or share feedback via the community link.
               </p>
             )}
           </div>

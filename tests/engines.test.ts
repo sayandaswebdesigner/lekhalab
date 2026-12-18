@@ -6,6 +6,7 @@ import { calculateMachineryLedger } from '../src/engines/machineryLedger.ts';
 import { calculateBep, calculateFinancialRatios } from '../src/engines/costingRatios.ts';
 import { buildJournalEntry } from '../src/engines/journalGst.ts';
 import { formatINR } from '../src/engines/formatters.ts';
+import { ALL_SEO_ROUTES, resolveRouteFromLocation } from '../src/routes.ts';
 
 function runKeys(keys: CitizenKey[]) {
   let state = createCitizenState();
@@ -164,5 +165,17 @@ describe('LekhaLab Calculation Engines', () => {
     assert.equal(m1Note.bookValueAtSale, 85500);
     assert.equal(m1Note.profitOrLoss, -10500);
     assert.equal(SPEED_DRILLS.length, 4);
+  });
+
+  it('has unique SEO paths, titles, and FAQ coverage for all 12 routes', () => {
+    assert.equal(ALL_SEO_ROUTES.length, 12);
+    const paths = new Set(ALL_SEO_ROUTES.map((r) => r.path));
+    const titles = new Set(ALL_SEO_ROUTES.map((r) => r.title));
+    assert.equal(paths.size, ALL_SEO_ROUTES.length);
+    assert.equal(titles.size, ALL_SEO_ROUTES.length);
+    for (const r of ALL_SEO_ROUTES) {
+      assert.ok(r.faqs.length >= 4, `Expected >=4 FAQs on ${r.path}`);
+      assert.equal(resolveRouteFromLocation(`/lekhalab${r.path}`, '').path, r.path);
+    }
   });
 });

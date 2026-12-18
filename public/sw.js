@@ -1,5 +1,6 @@
-const CACHE_NAME = 'lekhalab-v2';
-const PRECACHE_ASSETS = ['/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = 'lekhalab-v3';
+const BASE_URL = new URL('./', self.location.href).href;
+const PRECACHE_ASSETS = [`${BASE_URL}manifest.webmanifest`, `${BASE_URL}icon.svg`];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -18,18 +19,17 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Network-first for HTML navigations so new Vite builds never serve stale hashed asset links
   if (event.request.mode === 'navigate' || event.request.destination === 'document') {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return res;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() => caches.match(event.request).then((m) => m || caches.match(BASE_URL)))
     );
     return;
   }

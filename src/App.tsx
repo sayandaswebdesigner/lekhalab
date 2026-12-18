@@ -6,7 +6,7 @@ import { DepreciationTool } from './components/DepreciationTool.tsx';
 import { RatiosBepTool } from './components/RatiosBepTool.tsx';
 import { JournalGstTool } from './components/JournalGstTool.tsx';
 import { ContentAndTrust } from './components/ContentAndTrust.tsx';
-import { APP_ROUTES, resolveRouteFromLocation, type ToolTabId } from './routes.ts';
+import { APP_ROUTES, resolveRouteFromLocation, withBase, type RouteMeta, type ToolTabId } from './routes.ts';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -29,9 +29,17 @@ const TAB_LABELS: Record<ToolTabId, { title: string; meta: string }> = {
   'journal-gst': { title: 'Journal & GST', meta: 'Dr/Cr · CGST/IGST' },
 };
 
-export function App() {
-  const [activeRoute, setActiveRoute] = useState(() =>
-    resolveRouteFromLocation(window.location.pathname, window.location.hash)
+export interface AppProps {
+  initialPath?: string;
+}
+
+export function App({ initialPath }: AppProps) {
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const [activeRoute, setActiveRoute] = useState<RouteMeta>(() =>
+    resolveRouteFromLocation(
+      initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/'),
+      typeof window !== 'undefined' ? window.location.hash : ''
+    )
   );
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installedHint, setInstalledHint] = useState<boolean>(false);
@@ -40,7 +48,11 @@ export function App() {
     document.title = activeRoute.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', activeRoute.description);
-  }, [activeRoute]);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', `${window.location.origin}${withBase(activeRoute.path, baseUrl)}`);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', activeRoute.title);
+  }, [activeRoute, baseUrl]);
 
   useEffect(() => {
     const syncFromUrl = () => {
@@ -63,11 +75,14 @@ export function App() {
     return () => window.removeEventListener('beforeinstallprompt', onBeforeInstall);
   }, []);
 
-  const switchRoute = (tabId: ToolTabId) => {
-    const target = APP_ROUTES.find((r) => r.tabId === tabId) ?? APP_ROUTES[0];
+  const navigateToRoute = (target: RouteMeta) => {
     setActiveRoute(target);
-    const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
-    window.history.pushState(null, '', `${base}${target.path}`);
+    window.history.pushState(null, '', withBase(target.path, baseUrl));
+  };
+
+  const switchTab = (tabId: ToolTabId) => {
+    const target = APP_ROUTES.find((r) => r.tabId === tabId) ?? APP_ROUTES[0];
+    navigateToRoute(target);
   };
 
   const handleInstall = async () => {
@@ -83,13 +98,20 @@ export function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div className="brand-wrap">
+        <a
+          href={withBase('/', baseUrl)}
+          className="brand-wrap brand-link"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToRoute(APP_ROUTES[0]);
+          }}
+        >
           <div className="brand-badge mono">₹</div>
           <div>
-            <h1 className="brand-title serif">LekhaLab</h1>
+            <span className="brand-title serif">LekhaLab</span>
             <p className="brand-sub">CA &amp; Commerce Working-Note Studio</p>
           </div>
-        </div>
+        </a>
 
         <div className="header-actions">
           <span className="offline-chip">
@@ -107,7 +129,7 @@ export function App() {
 
       <section className="hero-intro">
         <div>
-          <h2 className="serif">{activeRoute.heroTitle}</h2>
+          <h1 className="serif">{activeRoute.heroTitle}</h1>
           <p>{activeRoute.heroSubtitle}</p>
         </div>
       </section>
@@ -120,11 +142,11 @@ export function App() {
           return (
             <a
               key={route.tabId}
-              href={route.path}
+              href={withBase(route.path, baseUrl)}
               className={`tool-tab ${isActive ? 'active' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
-                switchRoute(route.tabId);
+                switchTab(route.tabId);
               }}
             >
               <span className="tool-tab-icon">
@@ -147,7 +169,7 @@ export function App() {
         {activeRoute.tabId === 'journal-gst' && <JournalGstTool />}
       </main>
 
-      <ContentAndTrust />
+      <ContentAndTrust route={activeRoute} baseUrl={baseUrl} onSelectRoute={navigateToRoute} />
     </div>
   );
 }

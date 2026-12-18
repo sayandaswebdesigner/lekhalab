@@ -1,112 +1,145 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const siteUrl = (process.env.SITE_URL || 'https://sayandaswebdesigner.github.io/lekhalab').replace(/\/+$/, '');
-const distDir = path.resolve('dist');
-const templatePath = path.join(distDir, 'index.html');
-const baseHtml = fs.readFileSync(templatePath, 'utf8');
+const googleVerify = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
+const todayIso = new Date().toISOString().slice(0, 10);
 
-const ROUTES = [
-  {
-    slug: 'citizen-ct512-simulator',
-    title: 'Citizen CT-512 Online Simulator & CA Foundation GT/MU Speed Drills | LekhaLab',
-    description:
-      'Free 12-digit Citizen CT-512 calculator simulator with GT, MU, M+, repeat constant (=) shortcuts and timed CA Foundation Quantitative Aptitude drills.',
-    h1: 'Citizen CT-512 12-Digit Simulator & Speed Drills',
-  },
-  {
-    slug: 'ca-foundation-calculator-speed-drills',
-    title: 'CA Foundation Calculator Speed Drills (TVM, Annuity, Compounding) | LekhaLab',
-    description:
-      'Timed Citizen 12-digit calculator speed drills for ICAI CA Foundation Time Value of Money, Compound Interest and Mark-Up questions.',
-    h1: 'CA Foundation Calculator Speed Drills',
-  },
-  {
-    slug: 'machinery-account-depreciation-calculator',
-    title: 'Machinery Account Ledger Calculator (Multi-Asset Purchase, Sale, Dr/Cr) | LekhaLab',
-    description:
-      'Generate exact Class 11, WBCHSE, CBSE & CA Foundation Machinery Account T-Ledger (Dr/Cr) with multiple machines, mid-year sale, pro-rata depreciation & Profit/Loss working notes.',
-    h1: 'Interactive Machinery Account T-Ledger (Dr. / Cr.)',
-  },
-  {
-    slug: 'slm-wdv-depreciation-calculator',
-    title: 'SLM & WDV Depreciation Calculator (Companies Act & Income Tax 180-Day) | LekhaLab',
-    description:
-      'Calculate Straight Line Method (Companies Act Schedule II 5% residual) and WDV (Income Tax Block <180 days half-rate rule) depreciation tables in INR.',
-    h1: 'SLM & WDV Indian Depreciation Schedule Studio',
-  },
-  {
-    slug: 'break-even-point-calculator',
-    title: 'Break-Even Point (CVP) & Accounting Ratios Step-by-Step Calculator | LekhaLab',
-    description:
-      'Solve Break-Even Units, P/V Ratio, Margin of Safety, Target Profit, Current Ratio, Quick Ratio and Debt-Equity Ratio with numbered exam working notes.',
-    h1: 'Break-Even Point (CVP) & Accounting Ratios Solver',
-  },
-  {
-    slug: 'accounting-ratio-calculator-class-12',
-    title: 'Accounting Ratios Calculator Class 12 (Current, Quick, Debt-Equity) | LekhaLab',
-    description:
-      'Free Class 12 Accountancy ratio solver calculating Current Ratio, Liquid Ratio, Debt-Equity, Gross Profit and Net Profit Ratios with benchmark checks.',
-    h1: 'Class 12 Accounting Ratios Solver',
-  },
-  {
-    slug: 'journal-entry-gst-solver',
-    title: 'Journal Entry Golden Rules & GST (CGST/SGST vs IGST) Solver | LekhaLab',
-    description:
-      'Create balanced Debit & Credit Journal Entries showing Traditional Golden Rules, Modern Accounting Rules, and Input/Output CGST, SGST & IGST.',
-    h1: 'Journal Entry Golden Rules & GST Dr/Cr Solver',
-  },
-];
+const distDir = path.resolve('dist');
+const ssrDir = path.resolve('dist-ssr');
+const templatePath = path.join(distDir, 'index.html');
+const baseTemplate = fs.readFileSync(templatePath, 'utf8');
+
+const serverEntryUrl = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href;
+const { render, ALL_SEO_ROUTES } = await import(serverEntryUrl);
 
 function escapeHtml(str) {
-  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
-for (const route of ROUTES) {
-  const canonicalUrl = `${siteUrl}/${route.slug}/`;
-  const schema = JSON.stringify({
+function buildHeadTags(route, canonicalUrl, rootLabel) {
+  const ogImage = `${siteUrl}/og-cover.svg`;
+  const appSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: route.h1,
+    name: route.heroTitle,
     url: canonicalUrl,
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Any',
+    inLanguage: 'en-IN',
+    isAccessibleForFree: true,
+    featureList: route.featureList,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  });
+  };
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: route.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'LekhaLab Home', item: `${siteUrl}/` },
+      ...(canonicalUrl !== `${siteUrl}/`
+        ? [{ '@type': 'ListItem', position: 2, name: rootLabel || route.shortLabel, item: canonicalUrl }]
+        : []),
+    ],
+  };
 
-  const html = baseHtml
-    .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(route.title)}</title>`)
+  const verifyMeta = googleVerify
+    ? `    <meta name="google-site-verification" content="${escapeHtml(googleVerify)}" />\n`
+    : '';
+
+  return `${verifyMeta}    <meta name="keywords" content="${escapeHtml(route.keywords)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LekhaLab" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="${escapeHtml(route.title)}" />
+    <meta property="og:description" content="${escapeHtml(route.description)}" />
+    <meta property="og:url" content="${canonicalUrl}" />
+    <meta property="og:image" content="${ogImage}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(route.title)}" />
+    <meta name="twitter:description" content="${escapeHtml(route.description)}" />
+    <meta name="twitter:image" content="${ogImage}" />
+    <link rel="canonical" href="${canonicalUrl}" />
+    <script type="application/ld+json">${JSON.stringify(appSchema)}</script>
+    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+    <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>`;
+}
+
+function renderFullPage(route, canonicalUrl, routePath) {
+  const ssrHtml = render(routePath);
+  const headExtras = buildHeadTags(route, canonicalUrl, route.shortLabel);
+  return baseTemplate
+    .replace(/<title>.*?<\/title>/s, `<title>${escapeHtml(route.title)}</title>`)
     .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
       `<meta name="description" content="${escapeHtml(route.description)}" />`
     )
-    .replace(
-      '</head>',
-      `  <link rel="canonical" href="${canonicalUrl}" />\n    <script type="application/ld+json">${schema}</script>\n  </head>`
-    );
+    .replace('</head>', `${headExtras}\n  </head>`)
+    .replace('<!--ssr-outlet-->', ssrHtml);
+}
 
-  const outDir = path.join(distDir, route.slug);
+for (const route of ALL_SEO_ROUTES) {
+  const slug = route.path.replace(/^\/+|\/+$/g, '');
+  const canonicalUrl = `${siteUrl}/${slug}/`;
+  const html = renderFullPage(route, canonicalUrl, route.path);
+  const outDir = path.join(distDir, slug);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
-// Root canonical
-fs.writeFileSync(
-  templatePath,
-  baseHtml.replace('</head>', `  <link rel="canonical" href="${siteUrl}/" />\n  </head>`),
-  'utf8'
-);
+// Home page `/` SSR
+const homeRoute = {
+  ...ALL_SEO_ROUTES[0],
+  title: 'LekhaLab — Indian CA & Commerce Calculators, Citizen CT-512 Simulator & Working Notes',
+  description:
+    'Free offline-ready PWA for Indian Commerce, Class 11–12 & CA Foundation students: Citizen CT-512 GT/MU calculator simulator, Machinery T-Ledger, SLM & WDV depreciation tables, Accounting Ratios, Break-Even & GST Journal solver.',
+  shortLabel: 'LekhaLab Home',
+};
+const rootHtml = renderFullPage(homeRoute, `${siteUrl}/`, '/');
+fs.writeFileSync(templatePath, rootHtml, 'utf8');
+fs.writeFileSync(path.join(distDir, '404.html'), rootHtml, 'utf8');
 
-// Dynamic sitemap.xml & robots.txt matching live SITE_URL
-const allLocs = [`${siteUrl}/`, ...ROUTES.map((r) => `${siteUrl}/${r.slug}/`)];
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allLocs
-  .map((u) => `  <url><loc>${u}</loc></url>`)
+// Dynamic sitemap.xml with priorities
+const allUrls = [
+  { loc: `${siteUrl}/`, priority: '1.0' },
+  ...ALL_SEO_ROUTES.map((r) => ({ loc: `${siteUrl}${r.path}`, priority: '0.9' })),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allUrls
+  .map((u) => `  <url><loc>${u.loc}</loc><lastmod>${todayIso}</lastmod><changefreq>weekly</changefreq><priority>${u.priority}</priority></url>`)
   .join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
+// robots.txt
 fs.writeFileSync(
   path.join(distDir, 'robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
   'utf8'
 );
 
-console.log(`Prerendered ${ROUTES.length} clean SEO route directories in dist/ for ${siteUrl}`);
+// llms.txt for AI Search Engines (ChatGPT Search, Perplexity, Google AI Overviews)
+const llmsTxt = `# LekhaLab — Indian CA & Commerce Working-Note Studio
+
+> 100% free, zero-login offline PWA for WBCHSE, CBSE Class 11–12 Commerce, B.Com & ICAI CA Foundation students.
+
+## Interactive Tools & Canonical Guides
+${ALL_SEO_ROUTES.map((r) => `- [${r.shortLabel}](${siteUrl}${r.path}): ${r.description}`).join('\n')}
+`;
+fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8');
+
+// Remove temporary SSR bundle from final dist parent
+fs.rmSync(ssrDir, { recursive: true, force: true });
+
+console.log(`SSR prerendered ${ALL_SEO_ROUTES.length + 1} full HTML pages in dist/ for ${siteUrl}`);

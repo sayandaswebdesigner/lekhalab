@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: SITE_URL=https://sayandaswebdesigner.github.io/lekhalab npm run build
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -38,3 +40,28 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow Search Engines
+        run: |
+          node -e "
+            (async () => {
+              try {
+                const res = await fetch('https://sayandaswebdesigner.github.io/lekhalab/sitemap.xml');
+                const xml = await res.text();
+                const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+                if (urls.length === 0) return;
+                const ping = await fetch('https://api.indexnow.org/indexnow', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json; charset=utf-8' },
+                  body: JSON.stringify({
+                    host: 'sayandaswebdesigner.github.io',
+                    key: 'lekhalab-indexnow-9f4e2a7c',
+                    keyLocation: 'https://sayandaswebdesigner.github.io/lekhalab/lekhalab-indexnow-9f4e2a7c.txt',
+                    urlList: urls,
+                  }),
+                });
+                console.log('IndexNow status:', ping.status, 'URLs:', urls.length);
+              } catch (err) {
+                console.log('IndexNow warning:', err.message);
+              }
+            })();
+          "
