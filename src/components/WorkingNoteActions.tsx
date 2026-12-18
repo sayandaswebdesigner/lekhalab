@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy, Printer, Share2 } from 'lucide-react';
+import { trackEvent } from '../engines/analytics.ts';
 
 interface WorkingNoteActionsProps {
   workingNoteText: string;
@@ -13,6 +14,7 @@ export function WorkingNoteActions({ workingNoteText, shareTitle }: WorkingNoteA
     try {
       await navigator.clipboard.writeText(workingNoteText);
       setCopied(true);
+      trackEvent('copy_working_note', { tool: shareTitle });
       setTimeout(() => setCopied(false), 1800);
     } catch {
       const area = document.createElement('textarea');
@@ -27,6 +29,7 @@ export function WorkingNoteActions({ workingNoteText, shareTitle }: WorkingNoteA
   };
 
   const handleWhatsAppShare = () => {
+    trackEvent('whatsapp_share', { tool: shareTitle });
     const msg = `${shareTitle}\n\n${workingNoteText}\n\nCalculated free on LekhaLab`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
@@ -37,7 +40,14 @@ export function WorkingNoteActions({ workingNoteText, shareTitle }: WorkingNoteA
         {copied ? <Check size={15} /> : <Copy size={15} />}
         {copied ? 'Copied Working Note!' : 'Copy Working Note'}
       </button>
-      <button type="button" className="btn-secondary" onClick={() => window.print()}>
+      <button
+        type="button"
+        className="btn-secondary"
+        onClick={() => {
+          trackEvent('print_working_note', { tool: shareTitle });
+          window.print();
+        }}
+      >
         <Printer size={15} />
         Print / Save PDF
       </button>

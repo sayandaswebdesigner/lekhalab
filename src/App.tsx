@@ -7,6 +7,7 @@ import { RatiosBepTool } from './components/RatiosBepTool.tsx';
 import { JournalGstTool } from './components/JournalGstTool.tsx';
 import { ContentAndTrust } from './components/ContentAndTrust.tsx';
 import { APP_ROUTES, resolveRouteFromLocation, withBase, type RouteMeta, type ToolTabId } from './routes.ts';
+import { trackPageView } from './engines/analytics.ts';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -52,6 +53,7 @@ export function App({ initialPath }: AppProps) {
     if (canonicalEl) canonicalEl.setAttribute('href', `${window.location.origin}${withBase(activeRoute.path, baseUrl)}`);
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', activeRoute.title);
+    trackPageView(withBase(activeRoute.path, baseUrl), activeRoute.title);
   }, [activeRoute, baseUrl]);
 
   useEffect(() => {

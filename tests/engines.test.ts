@@ -7,6 +7,7 @@ import { calculateBep, calculateFinancialRatios } from '../src/engines/costingRa
 import { buildJournalEntry } from '../src/engines/journalGst.ts';
 import { formatINR } from '../src/engines/formatters.ts';
 import { ALL_SEO_ROUTES, resolveRouteFromLocation } from '../src/routes.ts';
+import { sanitizeAnalyticsConfig } from '../src/engines/analytics.ts';
 
 function runKeys(keys: CitizenKey[]) {
   let state = createCitizenState();
@@ -177,5 +178,15 @@ describe('LekhaLab Calculation Engines', () => {
       assert.ok(r.faqs.length >= 4, `Expected >=4 FAQs on ${r.path}`);
       assert.equal(resolveRouteFromLocation(`/lekhalab${r.path}`, '').path, r.path);
     }
+  });
+
+  it('sanitizes analytics IDs cleanly and rejects invalid strings', () => {
+    const valid = sanitizeAnalyticsConfig({ gaId: ' g-abc123xyz9 ', goatCode: 'LekhaLab', cfToken: '0123456789abcdef01234567' });
+    assert.equal(valid.gaId, 'G-ABC123XYZ9');
+    assert.equal(valid.goatCode, 'lekhalab');
+    assert.equal(valid.cfToken, '0123456789abcdef01234567');
+
+    const bad = sanitizeAnalyticsConfig({ gaId: '<script>', goatCode: 'bad code!', cfToken: 'nope' });
+    assert.deepEqual(bad, { gaId: '', goatCode: '', cfToken: '' });
   });
 });
