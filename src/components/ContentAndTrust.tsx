@@ -46,7 +46,7 @@ export function ContentAndTrust({ route, baseUrl, onSelectRoute }: ContentAndTru
           </h3>
           <ol className="worked-steps">
             {route.workedExample.steps.map((step) => (
-              <li key={step}>{step}</li>
+              <li key={step}>{step.replace(/^\d+\.\s*/, '')}</li>
             ))}
           </ol>
           <p className="worked-conclusion">{route.workedExample.conclusion}</p>
