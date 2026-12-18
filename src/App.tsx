@@ -66,7 +66,8 @@ export function App() {
   const switchRoute = (tabId: ToolTabId) => {
     const target = APP_ROUTES.find((r) => r.tabId === tabId) ?? APP_ROUTES[0];
     setActiveRoute(target);
-    window.history.pushState(null, '', target.path);
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+    window.history.pushState(null, '', `${base}${target.path}`);
   };
 
   const handleInstall = async () => {

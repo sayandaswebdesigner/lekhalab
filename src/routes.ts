@@ -97,10 +97,10 @@ export const EXTRA_SEO_ALIASES: {
 
 export function resolveRouteFromLocation(pathname: string, hash: string): RouteMeta {
   const normalized = (pathname.endsWith('/') ? pathname : `${pathname}/`).toLowerCase();
-  const byPath = APP_ROUTES.find((r) => r.path === normalized);
+  const byPath = APP_ROUTES.find((r) => normalized === r.path || normalized.endsWith(r.path));
   if (byPath) return byPath;
 
-  const aliasMatch = EXTRA_SEO_ALIASES.find((a) => a.path === normalized);
+  const aliasMatch = EXTRA_SEO_ALIASES.find((a) => normalized === a.path || normalized.endsWith(a.path));
   if (aliasMatch) {
     return APP_ROUTES.find((r) => r.tabId === aliasMatch.tabId) ?? APP_ROUTES[0];
   }
