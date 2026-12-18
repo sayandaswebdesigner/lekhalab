@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0F766E" />
+  <rect x="76" y="76" width="360" height="360" rx="56" fill="#FAF8F3" />
+  <rect x="116" y="116" width="280" height="84" rx="18" fill="#142422" />
+  <text x="372" y="172" text-anchor="end" font-family="monospace" font-weight="700" font-size="42" fill="#34D399">₹1,00,000</text>
+  <rect x="116" y="226" width="80" height="72" rx="16" fill="#D97706" />
+  <text x="156" y="274" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="30" fill="#FFFFFF">GT</text>
+  <rect x="216" y="226" width="80" height="72" rx="16" fill="#E6EFEA" />
+  <text x="256" y="274" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#0F766E">M+</text>
+  <rect x="316" y="226" width="80" height="72" rx="16" fill="#E6EFEA" />
+  <text x="356" y="274" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#0F766E">MU</text>
+  <rect x="116" y="318" width="180" height="72" rx="16" fill="#0F766E" />
+  <text x="206" y="366" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">Dr / Cr</text>
+  <rect x="316" y="318" width="80" height="72" rx="16" fill="#14181F" />
+  <text x="356" y="368" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="34" fill="#FFFFFF">=</text>
+</svg>
