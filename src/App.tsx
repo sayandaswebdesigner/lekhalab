@@ -46,6 +46,16 @@ export function App({ initialPath }: AppProps) {
   const [installedHint, setInstalledHint] = useState<boolean>(false);
 
   useEffect(() => {
+    const normalizedBase = baseUrl.replace(/\/+$/, '');
+    const currentPath = window.location.pathname.replace(/\/+$/, '');
+    const isHome = currentPath === normalizedBase && !window.location.hash;
+    if (isHome) {
+      const homeUrl = `${window.location.origin}${normalizedBase}/`;
+      const canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (canonicalEl) canonicalEl.setAttribute('href', homeUrl);
+      trackPageView(`${normalizedBase}/`, document.title);
+      return;
+    }
     document.title = activeRoute.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', activeRoute.description);
