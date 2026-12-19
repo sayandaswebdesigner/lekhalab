@@ -50,24 +50,41 @@ jobs:
         run: |
           node -e "
             (async () => {
-              try {
-                const res = await fetch('https://sayandaswebdesigner.github.io/lekhalab/sitemap.xml');
-                const xml = await res.text();
-                const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-                if (urls.length === 0) return;
-                const ping = await fetch('https://api.indexnow.org/indexnow', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json; charset=utf-8' },
-                  body: JSON.stringify({
-                    host: 'sayandaswebdesigner.github.io',
-                    key: 'lekhalab-indexnow-9f4e2a7c',
-                    keyLocation: 'https://sayandaswebdesigner.github.io/lekhalab/lekhalab-indexnow-9f4e2a7c.txt',
-                    urlList: urls,
-                  }),
-                });
-                console.log('IndexNow status:', ping.status, 'URLs:', urls.length);
-              } catch (err) {
-                console.log('IndexNow warning:', err.message);
+              const targets = [
+                {
+                  host: 'lekhalab.pages.dev',
+                  sitemap: 'https://lekhalab.pages.dev/sitemap.xml',
+                  key: 'lekhalab-indexnow-9f4e2a7c',
+                  keyLocation: 'https://lekhalab.pages.dev/lekhalab-indexnow-9f4e2a7c.txt',
+                },
+                {
+                  host: 'sayandaswebdesigner.github.io',
+                  sitemap: 'https://sayandaswebdesigner.github.io/lekhalab/sitemap.xml',
+                  key: 'lekhalab-indexnow-9f4e2a7c',
+                  keyLocation: 'https://sayandaswebdesigner.github.io/lekhalab/lekhalab-indexnow-9f4e2a7c.txt',
+                },
+              ];
+              for (const t of targets) {
+                try {
+                  const res = await fetch(t.sitemap);
+                  if (!res.ok) continue;
+                  const xml = await res.text();
+                  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+                  if (urls.length === 0) continue;
+                  const ping = await fetch('https://api.indexnow.org/indexnow', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+                    body: JSON.stringify({
+                      host: t.host,
+                      key: t.key,
+                      keyLocation: t.keyLocation,
+                      urlList: urls,
+                    }),
+                  });
+                  console.log('IndexNow', t.host, 'status:', ping.status, 'URLs:', urls.length);
+                } catch (err) {
+                  console.log('IndexNow warning:', t.host, err.message);
+                }
               }
             })();
           "
