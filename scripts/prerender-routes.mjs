@@ -155,12 +155,11 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
   .map((u) => `  <url><loc>${u.loc}</loc><lastmod>${todayIso}</lastmod><changefreq>weekly</changefreq><priority>${u.priority}</priority></url>`)
   .join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
-fs.writeFileSync(path.join(distDir, 'sitemap-urls.xml'), sitemapXml, 'utf8');
 
 // robots.txt
 fs.writeFileSync(
   path.join(distDir, 'robots.txt'),
-  `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\nSitemap: ${siteUrl}/sitemap-urls.xml\n`,
+  `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
   'utf8'
 );
 
