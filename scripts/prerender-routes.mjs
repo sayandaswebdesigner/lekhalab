@@ -2,14 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const siteUrl = (process.env.SITE_URL || 'https://sayandaswebdesigner.github.io/lekhalab').replace(/\/+$/, '');
+const isRootHost = Boolean(process.env.CF_PAGES || process.env.VERCEL || process.env.ROOT_BASE === '1');
+const defaultSiteUrl = isRootHost
+  ? 'https://lekhalab.pages.dev'
+  : 'https://sayandaswebdesigner.github.io/lekhalab';
+const siteUrl = (process.env.SITE_URL || defaultSiteUrl).replace(/\/+$/, '');
 const googleVerify = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
 const gaId = /^G-[A-Z0-9]{6,16}$/i.test((process.env.GA_MEASUREMENT_ID || process.env.VITE_GA_MEASUREMENT_ID || '').trim())
   ? (process.env.GA_MEASUREMENT_ID || process.env.VITE_GA_MEASUREMENT_ID || '').trim().toUpperCase()
   : '';
-const goatCode = /^[a-z0-9-]{2,40}$/i.test((process.env.GOATCOUNTER_CODE || process.env.VITE_GOATCOUNTER_CODE || '').trim())
-  ? (process.env.GOATCOUNTER_CODE || process.env.VITE_GOATCOUNTER_CODE || '').trim().toLowerCase()
-  : '';
+const rawGoat = (process.env.GOATCOUNTER_CODE || process.env.VITE_GOATCOUNTER_CODE || 'sayandas').trim();
+const goatCode = /^[a-z0-9-]{2,40}$/i.test(rawGoat) ? rawGoat.toLowerCase() : '';
 const cfToken = /^[a-f0-9]{16,64}$/i.test((process.env.CF_BEACON_TOKEN || process.env.VITE_CF_BEACON_TOKEN || '').trim())
   ? (process.env.CF_BEACON_TOKEN || process.env.VITE_CF_BEACON_TOKEN || '').trim()
   : '';

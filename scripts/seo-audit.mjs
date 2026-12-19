@@ -2,7 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const distDir = path.resolve('dist');
-const siteUrl = (process.env.SITE_URL || 'https://sayandaswebdesigner.github.io/lekhalab').replace(/\/+$/, '');
+const isRootHost = Boolean(process.env.CF_PAGES || process.env.VERCEL || process.env.ROOT_BASE === '1');
+const defaultSiteUrl = isRootHost
+  ? 'https://lekhalab.pages.dev'
+  : 'https://sayandaswebdesigner.github.io/lekhalab';
+const siteUrl = (process.env.SITE_URL || defaultSiteUrl).replace(/\/+$/, '');
 const basePath = new URL(siteUrl).pathname.replace(/\/+$/, '');
 
 function stripTags(html) {
