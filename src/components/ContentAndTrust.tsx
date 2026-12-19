@@ -68,7 +68,7 @@ export function ContentAndTrust({ route, baseUrl, onSelectRoute }: ContentAndTru
 
         <div className="topic-hub">
           <h3 className="serif" style={{ margin: '0 0 8px', fontSize: '1.02rem' }}>
-            All Free LekhaLab Calculators &amp; Commerce Guides
+            All Free lekhalab Calculators &amp; Commerce Guides
           </h3>
           <div className="hub-links">
             {ALL_SEO_ROUTES.map((item) => (
@@ -91,7 +91,7 @@ export function ContentAndTrust({ route, baseUrl, onSelectRoute }: ContentAndTru
 
       <footer className="site-footer">
         <div>
-          <strong>LekhaLab</strong> — Fast, zero-login offline Commerce &amp; CA Working-Note Studio.
+          <strong>lekhalab</strong> — Fast, zero-login offline Commerce &amp; CA Working-Note Studio.
         </div>
         <div className="footer-links">
           <button type="button" className="link-btn" onClick={() => setModal('about')}>About</button>
@@ -107,7 +107,7 @@ export function ContentAndTrust({ route, baseUrl, onSelectRoute }: ContentAndTru
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
               <h3 className="serif" style={{ margin: 0 }}>
                 {modal === 'pack' && 'CA & Commerce Exam Shortcut PDF Pack (Optional)'}
-                {modal === 'about' && 'About LekhaLab'}
+                {modal === 'about' && 'About lekhalab'}
                 {modal === 'privacy' && 'Privacy Policy'}
                 {modal === 'terms' && 'Terms of Use'}
                 {modal === 'contact' && 'Contact & Feedback'}
@@ -120,7 +120,7 @@ export function ContentAndTrust({ route, baseUrl, onSelectRoute }: ContentAndTru
             {modal === 'pack' && (
               <div style={{ fontSize: '0.88rem', color: '#334155', lineHeight: 1.6 }}>
                 <p>
-                  All interactive calculators on <strong>LekhaLab</strong> are 100% free forever. If you want an offline printable bundle for exam revision, this optional ₹49 student pack supports development:
+                  All interactive calculators on <strong>lekhalab</strong> are 100% free forever. If you want an offline printable bundle for exam revision, this optional ₹49 student pack supports development:
                 </p>
                 <ul>
                   <li>Printable Citizen CT-512 GT / MU / M+ / √ Shortcut Sheet (CA Foundation Paper 3)</li>
@@ -135,19 +135,19 @@ export function ContentAndTrust({ route, baseUrl, onSelectRoute }: ContentAndTru
 
             {modal === 'about' && (
               <p style={{ fontSize: '0.88rem', color: '#334155', lineHeight: 1.6 }}>
-                LekhaLab is built for Indian Class 11–12 Commerce, B.Com, and ICAI CA students to verify step-by-step Accountancy working notes, depreciation tables, and 12-digit calculator shortcuts directly on mobile—even offline.
+                lekhalab is built for Indian Class 11–12 Commerce, B.Com, and ICAI CA students to verify step-by-step Accountancy working notes, depreciation tables, and 12-digit calculator shortcuts directly on mobile—even offline.
               </p>
             )}
 
             {modal === 'privacy' && (
               <p style={{ fontSize: '0.88rem', color: '#334155', lineHeight: 1.6 }}>
-                All calculations in LekhaLab run 100% locally inside your browser. We do not collect, upload, or store your financial numbers, journal entries, or personal documents on any remote server.
+                All calculations in lekhalab run 100% locally inside your browser. We do not collect, upload, or store your financial numbers, journal entries, or personal documents on any remote server.
               </p>
             )}
 
             {modal === 'terms' && (
               <p style={{ fontSize: '0.88rem', color: '#334155', lineHeight: 1.6 }}>
-                LekhaLab is an educational verification tool for Commerce and CA students. Always double-check statutory tax rates and Companies Act schedules against current ICAI study material and official notifications.
+                lekhalab is an educational verification tool for Commerce and CA students. Always double-check statutory tax rates and Companies Act schedules against current ICAI study material and official notifications.
               </p>
             )}
 

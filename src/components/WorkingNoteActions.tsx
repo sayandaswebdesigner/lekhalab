@@ -30,7 +30,7 @@ export function WorkingNoteActions({ workingNoteText, shareTitle }: WorkingNoteA
 
   const handleWhatsAppShare = () => {
     trackEvent('whatsapp_share', { tool: shareTitle });
-    const msg = `${shareTitle}\n\n${workingNoteText}\n\nCalculated free on LekhaLab`;
+    const msg = `${shareTitle}\n\n${workingNoteText}\n\nCalculated free on lekhalab`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 

@@ -42,7 +42,7 @@ export const APP_ROUTES: RouteMeta[] = [
     tabId: 'citizen-ct512',
     path: '/citizen-ct512-simulator/',
     shortLabel: 'Citizen CT-512 Online Simulator',
-    title: 'Citizen CT-512 Online Simulator & CA Foundation GT/MU Speed Drills | LekhaLab',
+    title: 'Citizen CT-512 Online Simulator & CA Foundation GT/MU Speed Drills | lekhalab',
     description:
       'Free 12-digit Citizen CT-512 calculator simulator with GT, MU, M+, repeat constant (=) shortcuts and timed CA Foundation Quantitative Aptitude drills.',
     heroTitle: 'Citizen CT-512 12-Digit Simulator & Speed Drills',
@@ -94,7 +94,7 @@ export const APP_ROUTES: RouteMeta[] = [
       },
       {
         q: 'Does this simulator work offline on mobile during coaching commute?',
-        a: 'Yes. LekhaLab is an installable offline PWA that caches all calculator scripts directly on your Android phone or laptop.',
+        a: 'Yes. lekhalab is an installable offline PWA that caches all calculator scripts directly on your Android phone or laptop.',
       },
       {
         q: 'How do you find 12th root or n-th power on a simple calculator?',
@@ -106,7 +106,7 @@ export const APP_ROUTES: RouteMeta[] = [
     tabId: 'machinery-ledger',
     path: '/machinery-account-depreciation-calculator/',
     shortLabel: 'Machinery Account Ledger (Dr/Cr)',
-    title: 'Machinery Account Ledger Calculator (Multi-Asset Purchase, Sale, Dr/Cr) | LekhaLab',
+    title: 'Machinery Account Ledger Calculator (Multi-Asset Purchase, Sale, Dr/Cr) | lekhalab',
     description:
       'Generate exact Class 11, WBCHSE, CBSE & CA Foundation Machinery Account T-Ledger (Dr/Cr) with multiple machines, mid-year sale, pro-rata depreciation & Profit/Loss working notes.',
     heroTitle: 'Interactive Machinery Account T-Ledger (Dr. / Cr.)',
@@ -135,7 +135,7 @@ export const APP_ROUTES: RouteMeta[] = [
         heading: 'Debit = Credit T-Account Check',
         formula: 'Opening + Purchases + Profit = Sales + Current Dep + Loss + Closing b/d',
         explanation:
-          'Every accounting year in LekhaLab proves both sides of Machinery A/c match down to the rupee.',
+          'Every accounting year in lekhalab proves both sides of Machinery A/c match down to the rupee.',
       },
     ],
     workedExample: {
@@ -153,7 +153,7 @@ export const APP_ROUTES: RouteMeta[] = [
         a: 'Loss on Sale of Machinery is credited on the Cr. side ("By Profit & Loss A/c — Loss on Sale"), while Profit on Sale is debited on the Dr. side ("To Profit & Loss A/c").',
       },
       {
-        q: 'Does LekhaLab support both Financial Year (Apr–Mar) and Calendar Year (Jan–Dec)?',
+        q: 'Does lekhalab support both Financial Year (Apr–Mar) and Calendar Year (Jan–Dec)?',
         a: 'Yes. Toggle between Financial Year (1 April – 31 March, standard for CBSE/ICAI/Income Tax) and Calendar Year (1 Jan – 31 Dec, common in WBCHSE textbook problems).',
       },
       {
@@ -170,7 +170,7 @@ export const APP_ROUTES: RouteMeta[] = [
     tabId: 'depreciation',
     path: '/slm-wdv-depreciation-calculator/',
     shortLabel: 'SLM & WDV Depreciation Studio',
-    title: 'SLM & WDV Depreciation Calculator (Companies Act & Income Tax 180-Day) | LekhaLab',
+    title: 'SLM & WDV Depreciation Calculator (Companies Act & Income Tax 180-Day) | lekhalab',
     description:
       'Calculate Straight Line Method (Companies Act Schedule II 5% residual) and WDV (Income Tax Block <180 days half-rate rule) depreciation tables in INR.',
     heroTitle: 'SLM & WDV Indian Depreciation Schedule Studio',
@@ -234,7 +234,7 @@ export const APP_ROUTES: RouteMeta[] = [
     tabId: 'ratios-bep',
     path: '/break-even-point-calculator/',
     shortLabel: 'Break-Even & Accounting Ratios',
-    title: 'Break-Even Point (CVP) & Accounting Ratios Step-by-Step Calculator | LekhaLab',
+    title: 'Break-Even Point (CVP) & Accounting Ratios Step-by-Step Calculator | lekhalab',
     description:
       'Solve Break-Even Units, P/V Ratio, Margin of Safety, Target Profit, Current Ratio, Quick Ratio and Debt-Equity Ratio with numbered exam working notes.',
     heroTitle: 'Break-Even Point (CVP) & Accounting Ratios Solver',
@@ -298,7 +298,7 @@ export const APP_ROUTES: RouteMeta[] = [
     tabId: 'journal-gst',
     path: '/journal-entry-gst-solver/',
     shortLabel: 'Journal Entry & GST Solver',
-    title: 'Journal Entry Golden Rules & GST (CGST/SGST vs IGST) Solver | LekhaLab',
+    title: 'Journal Entry Golden Rules & GST (CGST/SGST vs IGST) Solver | lekhalab',
     description:
       'Create balanced Debit & Credit Journal Entries showing Traditional Golden Rules, Modern Accounting Rules, and Input/Output CGST, SGST & IGST.',
     heroTitle: 'Journal Entry Golden Rules & GST Dr/Cr Solver',
@@ -365,7 +365,7 @@ export const SEO_LANDING_ROUTES: RouteMeta[] = [
     ...APP_ROUTES[0],
     path: '/ca-foundation-calculator-speed-drills/',
     shortLabel: 'CA Foundation Speed Drills',
-    title: 'CA Foundation Calculator Speed Drills (TVM, Annuity, Compounding) | LekhaLab',
+    title: 'CA Foundation Calculator Speed Drills (TVM, Annuity, Compounding) | lekhalab',
     description:
       'Timed Citizen 12-digit calculator speed drills for ICAI CA Foundation Time Value of Money, Compound Interest and Mark-Up questions.',
     heroTitle: 'CA Foundation Paper 3 Calculator Speed Drills',
@@ -377,7 +377,7 @@ export const SEO_LANDING_ROUTES: RouteMeta[] = [
     ...APP_ROUTES[0],
     path: '/pv-of-annuity-calculator-shortcut/',
     shortLabel: 'PV of Annuity GT Shortcut',
-    title: 'PV of Annuity Shortcut on Citizen Calculator (1 ÷ (1+r) = = GT) | LekhaLab',
+    title: 'PV of Annuity Shortcut on Citizen Calculator (1 ÷ (1+r) = = GT) | lekhalab',
     description:
       'Learn and practice the exact Citizen CT-512 Present Value of Annuity shortcut (1 ÷ 1.1 = = GT) for CA Foundation, B.Com & CMA exams.',
     heroTitle: 'PV of Annuity Shortcut (1 ÷ (1+r) = = = GT)',
@@ -389,7 +389,7 @@ export const SEO_LANDING_ROUTES: RouteMeta[] = [
     ...APP_ROUTES[1],
     path: '/wbchse-class-11-depreciation-ledger/',
     shortLabel: 'WBCHSE Class 11 Depreciation A/c',
-    title: 'WBCHSE & CBSE Class 11 Machinery Account Solved Ledger Generator | LekhaLab',
+    title: 'WBCHSE & CBSE Class 11 Machinery Account Solved Ledger Generator | lekhalab',
     description:
       'Free Class 11 Accountancy Machinery Account generator with SLM/WDV multi-machine purchase, mid-year sale & P&L working notes for WBCHSE and CBSE.',
     heroTitle: 'Class 11 Accountancy Machinery A/c Solved Ledger',
@@ -401,7 +401,7 @@ export const SEO_LANDING_ROUTES: RouteMeta[] = [
     ...APP_ROUTES[2],
     path: '/income-tax-180-days-depreciation-calculator/',
     shortLabel: 'Income Tax 180-Day WDV Calculator',
-    title: 'Income Tax 180-Day Depreciation Calculator (Section 32 Half-Rate Block) | LekhaLab',
+    title: 'Income Tax 180-Day Depreciation Calculator (Section 32 Half-Rate Block) | lekhalab',
     description:
       'Calculate Section 32 Income Tax WDV depreciation with automatic < 180 days 50% half-rate trigger for CA Inter, B.Com & Indian tax returns.',
     heroTitle: 'Income Tax Section 32 (< 180 Days) WDV Calculator',
@@ -413,7 +413,7 @@ export const SEO_LANDING_ROUTES: RouteMeta[] = [
     ...APP_ROUTES[3],
     path: '/accounting-ratio-calculator-class-12/',
     shortLabel: 'Class 12 Accounting Ratios Solver',
-    title: 'Accounting Ratios Calculator Class 12 (Current, Quick, Debt-Equity) | LekhaLab',
+    title: 'Accounting Ratios Calculator Class 12 (Current, Quick, Debt-Equity) | lekhalab',
     description:
       'Free Class 12 Accountancy ratio solver calculating Current Ratio, Liquid Ratio, Debt-Equity, Gross Profit and Net Profit Ratios with benchmark checks.',
     heroTitle: 'Class 12 Accounting Ratios Calculator & Working Notes',
@@ -425,7 +425,7 @@ export const SEO_LANDING_ROUTES: RouteMeta[] = [
     ...APP_ROUTES[3],
     path: '/costing-pv-ratio-margin-of-safety-guide/',
     shortLabel: 'Costing P/V Ratio & MOS Solver',
-    title: 'P/V Ratio, Contribution & Margin of Safety Calculator | LekhaLab',
+    title: 'P/V Ratio, Contribution & Margin of Safety Calculator | lekhalab',
     description:
       'Calculate Profit-Volume (P/V) Ratio, Marginal Cost Contribution, Break-Even Sales & Margin of Safety in INR for WBCHSE Costing, B.Com & CMA.',
     heroTitle: 'Marginal Costing P/V Ratio & Margin of Safety Solver',
@@ -437,7 +437,7 @@ export const SEO_LANDING_ROUTES: RouteMeta[] = [
     ...APP_ROUTES[4],
     path: '/cgst-sgst-igst-journal-entry-examples/',
     shortLabel: 'CGST SGST IGST Journal Examples',
-    title: 'CGST, SGST & IGST Journal Entry Calculator With Working Notes | LekhaLab',
+    title: 'CGST, SGST & IGST Journal Entry Calculator With Working Notes | lekhalab',
     description:
       'Practice intra-state Input/Output CGST + SGST and inter-state IGST Journal Entries with instant Debit/Credit reasoning and narrations.',
     heroTitle: 'CGST, SGST & IGST Journal Entry Examples & Solver',

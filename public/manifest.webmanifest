@@ -1,6 +1,6 @@
 {
-  "name": "LekhaLab — CA & Commerce Working-Note Studio",
-  "short_name": "LekhaLab",
+  "name": "lekhalab — CA & Commerce Working-Note Studio",
+  "short_name": "lekhalab",
   "description": "Free offline-ready Indian CA & Commerce calculators: Citizen CT-512 GT/MU Simulator, Machinery T-Ledger, SLM/WDV Depreciation Tables, Ratios, Break-Even & GST Journal Solver.",
   "start_url": "./",
   "scope": "./",

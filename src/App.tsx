@@ -110,7 +110,7 @@ export function App({ initialPath }: AppProps) {
         >
           <div className="brand-badge mono">₹</div>
           <div>
-            <span className="brand-title serif">LekhaLab</span>
+            <span className="brand-title serif">lekhalab</span>
             <p className="brand-sub">CA &amp; Commerce Working-Note Studio</p>
           </div>
         </a>

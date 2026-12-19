@@ -79,7 +79,7 @@ function buildHeadTags(route, canonicalUrl, rootLabel) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'LekhaLab Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 1, name: 'lekhalab Home', item: `${siteUrl}/` },
       ...(canonicalUrl !== `${siteUrl}/`
         ? [{ '@type': 'ListItem', position: 2, name: rootLabel || route.shortLabel, item: canonicalUrl }]
         : []),
@@ -93,7 +93,7 @@ function buildHeadTags(route, canonicalUrl, rootLabel) {
 
   return `${verifyMeta}${analyticsTags}    <meta name="keywords" content="${escapeHtml(route.keywords)}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="LekhaLab" />
+    <meta property="og:site_name" content="lekhalab" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="${escapeHtml(route.title)}" />
     <meta property="og:description" content="${escapeHtml(route.description)}" />
@@ -134,10 +134,10 @@ for (const route of ALL_SEO_ROUTES) {
 // Home page `/` SSR
 const homeRoute = {
   ...ALL_SEO_ROUTES[0],
-  title: 'LekhaLab — Indian CA & Commerce Calculators, Citizen CT-512 Simulator & Working Notes',
+  title: 'lekhalab — Indian CA & Commerce Calculators, Citizen CT-512 Simulator & Working Notes',
   description:
     'Free offline-ready PWA for Indian Commerce, Class 11–12 & CA Foundation students: Citizen CT-512 GT/MU calculator simulator, Machinery T-Ledger, SLM & WDV depreciation tables, Accounting Ratios, Break-Even & GST Journal solver.',
-  shortLabel: 'LekhaLab Home',
+  shortLabel: 'lekhalab Home',
 };
 const rootHtml = renderFullPage(homeRoute, `${siteUrl}/`, '/');
 fs.writeFileSync(templatePath, rootHtml, 'utf8');
@@ -161,7 +161,7 @@ fs.writeFileSync(
 );
 
 // llms.txt for AI Search Engines (ChatGPT Search, Perplexity, Google AI Overviews)
-const llmsTxt = `# LekhaLab — Indian CA & Commerce Working-Note Studio
+const llmsTxt = `# lekhalab — Indian CA & Commerce Working-Note Studio
 
 > 100% free, zero-login offline PWA for WBCHSE, CBSE Class 11–12 Commerce, B.Com & ICAI CA Foundation students.
 
